@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103553">
+  <meta name="description" content="腹腔镜双机器人闭环协同辅助系统：中枢Agent协调器械服务、术野调整与异常后的任务接续。">
+  <title>腹腔镜双机器人闭环协同辅助系统</title>
+  <style>
+    :root { color-scheme:light; --navy:#103553; --ink:#173a55; --muted:#536d80; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:#f0f6fa; color:var(--ink); }
+    header { background:linear-gradient(120deg,#103553,#164b65); color:white; }
+    .wrap { max-width:1040px; margin:auto; padding:40px 28px; }
+    .eyebrow { margin:0 0 14px; color:#b7e4ed; font-size:14px; letter-spacing:.1em; }
+    h1 { margin:0; font-size:clamp(25px,4vw,40px); line-height:1.45; font-weight:700; }
+    .intro { margin:16px 0 0; color:#deedf5; line-height:1.85; font-size:17px; }
+    main.wrap { padding-top:30px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 15px; font-size:14px; color:var(--muted); }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#103553; border-radius:12px; box-shadow:0 10px 35px #173a551c; }
+    .below { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:17px 0 25px; }
+    .hint { margin:0; color:var(--muted); font-size:14px; }
+    a { color:#006c9d; text-underline-offset:4px; }
+    .download { font-size:14px; white-space:nowrap; }
+    footer { border-top:1px solid #d6e2ea; padding-top:22px; line-height:1.9; }
+    .name { margin:0; font-size:18px; font-weight:650; }
+    .affiliation { margin:5px 0; font-size:15px; color:var(--muted); }
+    footer a { font-size:15px; overflow-wrap:anywhere; }
+    #error { padding:12px 0; margin:0; color:#934b17; line-height:1.6; }
+    @media(max-width:600px) { .wrap{padding:28px 18px;} main.wrap{padding-top:23px;} .intro{font-size:15px;} video{border-radius:8px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">双机器人协同 · 项目介绍</p>
+      <h1>腹腔镜双机器人闭环协同辅助系统</h1>
+      <p class="intro">中枢 Agent 协调器械服务、术野调整与异常后的任务接续。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="meta"><span>英文女声配音</span><span>中英双语字幕</span><span>约 3 分 46 秒</span></div>
+    <video id="player" controls playsinline preload="metadata" poster="cover.png" aria-label="双机器人协同辅助系统讲解视频">
+      <source src="demo.mp4" type="video/mp4">
+      你的浏览器暂不支持内嵌视频，请使用下方链接打开视频。
+    </video>
+    <p id="error" hidden>视频暂未加载成功。请稍后重试，或点击下方链接打开视频。</p>
+    <div class="below"><p class="hint">点击播放，可切换全屏观看。</p><a class="download" href="demo.mp4" download>下载视频</a></div>
+    <footer>
+      <p class="name">张浩乾</p>
+      <p class="affiliation">杭州电子科技大学自动化学院</p>
+      <a href="mailto:251060116@hdu.edu.cn">251060116@hdu.edu.cn</a>
+    </footer>
+  </main>
+  <script>
+    const player=document.getElementById('player');
+    const error=document.getElementById('error');
+    player.addEventListener('error',()=>{ error.hidden=false; });
+    player.querySelector('source').addEventListener('error',()=>{ error.hidden=false; });
+  </script>
+</body>
+</html>
